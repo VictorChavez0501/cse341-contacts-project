@@ -1,12 +1,19 @@
 const express = require('express');
+const mongodb = require('./db/connect');
 
 const app = express();
 const port = 3000;
 
-app.get('/', (req, res) => {
-  res.send('Hello World');
-});
+app.use(express.json());
 
-app.listen(port, () => {
-  console.log(`Servidor corriendo en puerto ${port}`);
+app.use('/', require('./routes/contacts'));
+
+mongodb.initDb((err) => {
+  if (err) {
+    console.log(err);
+  } else {
+    app.listen(port, () => {
+      console.log(`Database listening and Node running on port ${port}`);
+    });
+  }
 });
