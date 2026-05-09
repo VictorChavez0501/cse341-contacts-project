@@ -1,0 +1,5 @@
+### GET ALL
+GET http://localhost:3000
+
+### GET BY ID
+GET http://localhost:3000/PEGA_UN_ID_REAL
