@@ -1,5 +1,32 @@
-### GET ALL
+### GET ALL CONTACTS
 GET http://localhost:3000
 
-### GET BY ID
-GET http://localhost:3000/PEGA_UN_ID_REAL
+### GET CONTACT BY ID
+GET http://localhost:3000/PUT_ID_HERE
+
+### CREATE CONTACT
+POST http://localhost:3000
+Content-Type: application/json
+
+{
+  "firstName": "Carlos",
+  "lastName": "Lopez",
+  "email": "carlos@gmail.com",
+  "favoriteColor": "Green",
+  "birthday": "2001-05-20"
+}
+
+### UPDATE CONTACT
+PUT http://localhost:3000/PUT_ID_HERE
+Content-Type: application/json
+
+{
+  "firstName": "Carlos Updated",
+  "lastName": "Lopez",
+  "email": "carlosupdated@gmail.com",
+  "favoriteColor": "Black",
+  "birthday": "2001-05-20"
+}
+
+### DELETE CONTACT
+DELETE http://localhost:3000/PUT_ID_HERE
